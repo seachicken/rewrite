@@ -29,6 +29,43 @@ import static org.openrewrite.yaml.MergeYaml.InsertMode.Before;
 @SuppressWarnings({"KubernetesUnknownResourcesInspection", "KubernetesNonEditableResources"})
 class MergeYamlTest implements RewriteTest {
 
+    @Test
+    void unableToAddToArray() {
+        rewriteRun(
+          spec -> spec.recipe(new MergeYaml(
+            "$",
+            //language=yaml
+            """
+              fruit:
+              - name: blueberry
+              """,
+            null,
+            "name",
+            null,
+            null,
+            null,
+            null
+          )),
+          yaml(
+            """
+              ---
+              fruit:
+              - name: apple
+                specs:
+                - id: 1
+              """,
+            """
+              ---
+              fruit:
+              - name: apple
+                specs:
+                - id: 1
+              - name: blueberry
+              """
+          )
+        );
+    }
+
     @DocumentExample
     @Test
     void nonExistentBlock() {

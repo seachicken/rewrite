@@ -15,7 +15,7 @@ val allProjects = listOf(
     "rewrite-benchmarks",
     "rewrite-bom",
     "rewrite-core",
-    "rewrite-csharp",
+//    "rewrite-csharp",
     "rewrite-docker",
     "rewrite-gradle",
     "rewrite-groovy",
